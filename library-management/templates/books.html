@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h3>Add Book</h3>
+<form method="POST" class="card p-3">
+    <input name="title" placeholder="Title" class="form-control my-2">
+    <input name="author" placeholder="Author" class="form-control my-2">
+    <input name="quantity" type="number" placeholder="Quantity" class="form-control my-2">
+    <button class="btn btn-success">Add</button>
+</form>
+
+<h3 class="mt-4">All Books</h3>
+<table class="table">
+{% for b in books %}
+<tr>
+    <td>{{ b.title }}</td>
+    <td>{{ b.author }}</td>
+    <td>{{ b.quantity }}</td>
+    <td>
+        <a href="/delete_book/{{b.id}}" class="btn btn-danger btn-sm">Delete</a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h3>Issued Books</h3>
+
+<table class="table">
+<tr>
+    <th>User ID</th>
+    <th>Book ID</th>
+    <th>Issue Date</th>
+    <th>Return</th>
+</tr>
+
+{% for i in issues %}
+<tr>
+    <td>{{ i.user_id }}</td>
+    <td>{{ i.book_id }}</td>
+    <td>{{ i.issue_date }}</td>
+    <td>
+        {% if not i.return_date %}
+        <a href="/return/{{i.id}}" class="btn btn-success btn-sm">Return</a>
+        {% else %}
+        Returned
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}
